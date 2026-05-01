@@ -1,0 +1,26 @@
+{
+  "name": "codenation-platform",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "db:migrate": "cd packages/lib && npx prisma migrate dev",
+    "db:seed": "cd packages/lib && npx prisma db seed",
+    "db:studio": "cd packages/lib && npx prisma studio",
+    "db:deploy": "cd packages/lib && npx prisma migrate deploy",
+    "db:reset": "cd packages/lib && npx prisma migrate reset --force"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prisma": "^5.14.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

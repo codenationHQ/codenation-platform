@@ -1,0 +1,28 @@
+{
+  "name": "@codenation/lib",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "scripts": {
+    "db:migrate": "prisma migrate dev",
+    "db:deploy":  "prisma migrate deploy",
+    "db:seed":    "ts-node prisma/seed.ts",
+    "db:studio":  "prisma studio",
+    "db:reset":   "prisma migrate reset --force"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.14.0",
+    "bcryptjs":        "^2.4.3"
+  },
+  "devDependencies": {
+    "prisma":      "^5.14.0",
+    "ts-node":     "^10.9.0",
+    "typescript":  "^5.4.0",
+    "@types/node": "^20.0.0",
+    "@types/bcryptjs": "^2.4.6"
+  },
+  "prisma": {
+    "schema": "./prisma/schema.prisma",
+    "seed":   "ts-node prisma/seed.ts"
+  }
+}

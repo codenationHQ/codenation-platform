@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // or your DB type
+  url      = env("DATABASE_URL")
+}
+
+model Application {
+  id             Int       @id @default(autoincrement())
+  status         String
+  reviewNote     String?
+  userId         Int
+  programId      Int
+  reviewedBy     Int?
+  reviewedAt     DateTime?
+  isScholarship  Boolean
+  allocationId   Int?
+}
+
+model Enrollment {
+  userId    Int
+  programId Int
+  @@id([userId, programId])
+}
+
+model SponsorshipAllocation {
+  id        Int @id @default(autoincrement())
+  seatsUsed Int
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    Int
+  action     String
+  targetType String
+  targetId   Int
+  metadata   Json
+  createdAt  DateTime @default(now())
+}
